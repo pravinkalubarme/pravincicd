@@ -55,7 +55,7 @@ public class ProductCatalogue extends AbstractComponents {
 	}
 	
 	public void getToastMessage() {
-		System.out.println("ToastMessage: "+ driver.findElement(toasteMessage).getText());
+		System.out.println("ToastMessage when order is placed: "+ driver.findElement(toasteMessage).getText());
 		System.out.println("Doing first change in file");
 	}
 }
