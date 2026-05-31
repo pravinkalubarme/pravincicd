@@ -21,8 +21,18 @@ public class ConfirmationPage extends AbstractComponents {
 	@FindBy(css= ".hero-primary")
 	WebElement thankYouMessage;
 	
+	@FindBy (css= "label.ng-star-inserted" )
+	WebElement orderID;
+	
 	public String getOrderConfirmationMessage() {
 		String orderConfirmationMessage = thankYouMessage.getText();
 		return orderConfirmationMessage;
 	}
+	
+	public String getOrderID() {
+		String orderId= orderID.getText();
+		String properOrderId = orderId.replace("|", "").trim();
+		return properOrderId;
+	}
+	
 }

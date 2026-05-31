@@ -23,18 +23,18 @@ import kale.pageObjects.CartPage;
 import kale.pageObjects.CheckoutPage;
 import kale.pageObjects.ConfirmationPage;
 import kale.pageObjects.LandingPage;
+import kale.pageObjects.OrdersPage;
 import kale.pageObjects.ProductCatalogue;
 import reusableComponents.AbstractComponents;
 
 public class SubmitOrderTest extends BaseTest {
+	String productName = "ZARA COAT 3";
+	String emailId = "pravinkalubarme1150@gmail.com";
+	String password = "Pravin@123";
+	String orderIdConfirmationPage;
 
-	@Test
+	@Test (groups = {"Smoke"})
 	public void submitOrder() throws InterruptedException, IOException {
-		// defining the product name, email id and password as variables
-		String productName = "ZARA COAT 3";
-		String emailId = "pravinkalubarme1150@gmail.com";
-		String password = "Pravin@123";
-
 		ProductCatalogue productCatalogue = landingPage.login(emailId, password);
 		List<WebElement> products = productCatalogue.getProductList();
 		productCatalogue.addProductToCart(productName);
@@ -46,15 +46,18 @@ public class SubmitOrderTest extends BaseTest {
 		ConfirmationPage confirmationPage = checkoutPage.submitOrder();
 		String orderConfirmationMessage = confirmationPage.getOrderConfirmationMessage();
 		Assert.assertTrue(orderConfirmationMessage.equalsIgnoreCase("THANKYOU FOR THE ORDER."));
-
-//		String orderID = driver.findElement(By.cssSelector("label.ng-star-inserted")).getText();
-//		System.out.println(orderID);
-//		driver.findElement(By.cssSelector(".order-summary button")).click();
-//		driver.findElement(By.cssSelector("[routerlink*='myorders']")).click();
-//		String orderIdFromList = driver.findElements(By.cssSelector("app-myorders tbody tr th")).get(0).getText();
-//		System.out.println("orderIdFromList:" + orderIdFromList);
+		orderIdConfirmationPage = confirmationPage.getOrderID();
+		System.out.println("orderIdConfirmationPage: "+orderIdConfirmationPage);
 		System.out.println("Test Completed Successfully");
 		System.out.println("Browser Closed Successfully");
 
+	}
+
+	@Test(dependsOnMethods = { "submitOrder" })
+	public void verifyProductInOrdersPage() {
+		landingPage.login(emailId, password);
+		OrdersPage ordersPage = landingPage.gotoOrdersPage();
+		Boolean match = ordersPage.verifyOrderIDFromList(orderIdConfirmationPage);
+		Assert.assertTrue(match);
 	}
 }

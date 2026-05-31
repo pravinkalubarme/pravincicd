@@ -12,6 +12,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import kale.pageObjects.CartPage;
+import kale.pageObjects.OrdersPage;
 
 public class AbstractComponents {
 
@@ -29,10 +30,18 @@ public class AbstractComponents {
 	
 	@FindBy(css = "[routerlink='/dashboard/cart']")
 	WebElement cartButtonHeader;
+	
+	@FindBy(css = "[routerlink*='myorders']")
+	WebElement ordersButtonHeader;
 
 	public void waitForElementBeVisible(By findBy) {
 		WebDriverWait wait= new WebDriverWait(driver, Duration.ofSeconds(10));
 		wait.until(ExpectedConditions.visibilityOfElementLocated(findBy));
+	}
+	
+	public void waitForElementBeVisible(WebElement ele) {
+		WebDriverWait wait= new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait.until(ExpectedConditions.visibilityOf(ele));
 	}
 	
 	public void waitForElementToDisappear(WebElement ele) throws InterruptedException {
@@ -45,5 +54,11 @@ public class AbstractComponents {
 		cartButtonHeader.click();
 		CartPage cartPage = new CartPage(driver);
 		return cartPage;
+	}
+	
+	public OrdersPage gotoOrdersPage() {
+		ordersButtonHeader.click();
+		OrdersPage ordersPage = new OrdersPage(driver);
+		return ordersPage;
 	}
 }

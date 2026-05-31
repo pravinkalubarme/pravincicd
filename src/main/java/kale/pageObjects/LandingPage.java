@@ -27,6 +27,10 @@ public class LandingPage extends AbstractComponents {
 	@FindBy(id = "login")
 	WebElement loginBtn;
 	
+	@FindBy(css= "[class*='flyInOut']")
+	WebElement errorToastMessage ;
+	
+	
 	public void goTo() {
 		driver.get("https://rahulshettyacademy.com/client/");
 	}
@@ -38,5 +42,12 @@ public class LandingPage extends AbstractComponents {
 		ProductCatalogue productCatalogue= new ProductCatalogue(driver);
 		return productCatalogue;
 	}	
+	
+	public String getErrorToastMessage() {
+		waitForElementBeVisible(errorToastMessage);
+		String errorMessage =errorToastMessage.getText();
+		return errorMessage;
+	}
+	
 	
 }
