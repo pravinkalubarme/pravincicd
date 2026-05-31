@@ -2,15 +2,23 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-05-31T17:57:16 IST" name="Default suite" finished-at="2026-05-31T17:57:25 IST" duration-ms="8669">
+  <suite started-at="2026-05-31T20:08:20 IST" name="Default suite" finished-at="2026-05-31T20:08:33 IST" duration-ms="12604">
     <groups>
     </groups>
-    <test started-at="2026-05-31T17:57:16 IST" name="Default test" finished-at="2026-05-31T17:57:25 IST" duration-ms="8669">
+    <test started-at="2026-05-31T20:08:20 IST" name="Default test" finished-at="2026-05-31T20:08:33 IST" duration-ms="12604">
       <class name="tests.SubmitOrderTest">
-        <test-method signature="submitOrder()[pri:0, instance:tests.SubmitOrderTest@7b98f307]" started-at="2026-05-31T17:57:16 IST" name="submitOrder" finished-at="2026-05-31T17:57:25 IST" duration-ms="8626" status="PASS">
+        <test-method is-config="true" signature="launchApplicaton()[pri:0, instance:tests.SubmitOrderTest@397fbdb]" started-at="2026-05-31T20:08:20 IST" name="launchApplicaton" finished-at="2026-05-31T20:08:25 IST" duration-ms="4618" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- launchApplicaton -->
+        <test-method signature="submitOrder()[pri:0, instance:tests.SubmitOrderTest@397fbdb]" started-at="2026-05-31T20:08:25 IST" name="submitOrder" finished-at="2026-05-31T20:08:33 IST" duration-ms="7815" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- submitOrder -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.SubmitOrderTest@397fbdb]" started-at="2026-05-31T20:08:33 IST" name="tearDown" finished-at="2026-05-31T20:08:33 IST" duration-ms="117" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
       </class> <!-- tests.SubmitOrderTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->

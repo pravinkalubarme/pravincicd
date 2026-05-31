@@ -46,7 +46,6 @@ public class SubmitOrderTest extends BaseTest {
 		ConfirmationPage confirmationPage = checkoutPage.submitOrder();
 		String orderConfirmationMessage = confirmationPage.getOrderConfirmationMessage();
 		Assert.assertTrue(orderConfirmationMessage.equalsIgnoreCase("THANKYOU FOR THE ORDER."));
-		driver.close();
 
 //		String orderID = driver.findElement(By.cssSelector("label.ng-star-inserted")).getText();
 //		System.out.println(orderID);
