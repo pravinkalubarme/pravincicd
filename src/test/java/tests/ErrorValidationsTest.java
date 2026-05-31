@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
+import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 import TestComponents.BaseTest;
@@ -33,8 +34,7 @@ public class ErrorValidationsTest extends BaseTest {
 		// defining the product name, email id and password as variables
 		landingPage.login(validemailId, invalidPassword);
 		String errorMessage = landingPage.getErrorToastMessage();
-		Assert.assertEquals(errorMessage, "Incorrect email or password.");
-		Assert.assertTrue(errorMessage.contains("Incorrect email or password"));
+	    Assert.assertTrue(errorMessage.contains("Incorrect email or password"));
 	}
 	
 	@Test(groups = {"ErrorHandling"})

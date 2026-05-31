@@ -25,7 +25,8 @@ public class BaseTest {
 		String projectPath = System.getProperty("user.dir");
 		FileInputStream file = new FileInputStream(projectPath + "//src//main//java//resources//GlobalData.properties");
 		pro.load(file);
-		String browserName = pro.getProperty("browser");
+		String browserName= System.getProperty("browser")!=null ? System.getProperty("browser") : pro.getProperty("browser");
+		//pro.getProperty("browser");
 
 		if (browserName.equalsIgnoreCase("chrome")) {
 			WebDriverManager.chromedriver().setup();
