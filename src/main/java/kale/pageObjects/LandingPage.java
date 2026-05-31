@@ -8,12 +8,12 @@ import org.openqa.selenium.support.PageFactory;
 
 import reusableComponents.AbstractComponents;
 
-public class LandingPage  {
+public class LandingPage extends AbstractComponents {
 	WebDriver driver;
 
 	public LandingPage(WebDriver driver) {
-		// Initializing the driver and the page factory
-		this.driver = driver;
+		super(driver);
+		this.driver= driver;	
 		PageFactory.initElements(driver, this);
 	}
 	
@@ -28,17 +28,15 @@ public class LandingPage  {
 	WebElement loginBtn;
 	
 	public void goTo() {
-		// Method to navigate to the landing page
 		driver.get("https://rahulshettyacademy.com/client/");
 	}
 	
-	public void login (String username, String password) {
-		// Method to perform login action
+	public ProductCatalogue login(String username, String password) {
 		usernameTextBox.sendKeys(username);
 		passwordTextBox.sendKeys(password);
 		loginBtn.click();
-	}
+		ProductCatalogue productCatalogue= new ProductCatalogue(driver);
+		return productCatalogue;
+	}	
 	
-
-
 }
