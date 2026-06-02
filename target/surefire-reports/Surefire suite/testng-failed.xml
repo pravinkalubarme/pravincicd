@@ -5,12 +5,22 @@
     <classes>
       <class name="tests.ErrorValidationsTest">
         <methods>
+          <include name="verifyErrorMessageForInvalidCredentails"/>
           <include name="tearDown"/>
+          <include name="productErrorValidation"/>
+          <include name="verifyErrorMessageForInvalidEmailID"/>
           <include name="launchApplicaton"/>
-          <include name="TC7"/>
           <include name="verifyErrorMessageForInvalidPassword"/>
         </methods>
       </class> <!-- tests.ErrorValidationsTest -->
+      <class name="tests.SubmitOrderTest">
+        <methods>
+          <include name="tearDown"/>
+          <include name="launchApplicaton"/>
+          <include name="verifyProductInOrdersPage"/>
+          <include name="submitOrder"/>
+        </methods>
+      </class> <!-- tests.SubmitOrderTest -->
     </classes>
   </test> <!-- Surefire test(failed) -->
 </suite> <!-- Failed suite [Surefire suite] -->
