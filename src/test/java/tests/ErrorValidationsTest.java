@@ -27,6 +27,7 @@ public class ErrorValidationsTest extends BaseTest {
 		String errorMessage = landingPage.getErrorToastMessage();
 		Assert.assertEquals(errorMessage, "Incorrect email or password.");
 		Assert.assertTrue(errorMessage.contains("Incorrect email or password"));
+		// Thanks CICD
 	}
 	
 	@Test (groups = {"ErrorHandling"})
